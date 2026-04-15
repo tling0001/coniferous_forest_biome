@@ -19,7 +19,7 @@ export function ScreenEnterMotion({ children }: ScreenEnterMotionProps) {
         duration: 320,
         useNativeDriver: true,
       }).start();
-    }, [progress, isLandscape])
+    }, [progress])
   );
 
   const translateX = progress.interpolate({

@@ -2,6 +2,7 @@ import { useRef } from 'react';
 import { Animated, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
 
 import { RevealOnScroll } from '@/components/reveal-on-scroll';
+import { ScreenEnterMotion } from '@/components/screen-enter-motion';
 
 export default function ReferencesScreen() {
   const { width } = useWindowDimensions();
@@ -10,51 +11,53 @@ export default function ReferencesScreen() {
   const scrollY = useRef(new Animated.Value(0)).current;
 
   return (
-    <Animated.ScrollView
-      style={styles.page}
-      contentContainerStyle={styles.content}
-      onScroll={Animated.event([{ nativeEvent: { contentOffset: { y: scrollY } } }], {
-        useNativeDriver: true,
-      })}
-      scrollEventThrottle={16}>
-      <RevealOnScroll scrollY={scrollY}>
-        <Text style={styles.header}>References and Image Credits</Text>
-      </RevealOnScroll>
-
-      <View style={styles.grid}>
-        <RevealOnScroll scrollY={scrollY} style={[styles.card, { width: cardWidth }]} delay={60}>
-          <Text style={styles.sectionTitle}>Project References</Text>
-          <Text style={styles.item}>1. National Geographic Society. Taiga Biome Overview.</Text>
-          <Text style={styles.item}>2. World Wildlife Fund (WWF). Boreal Forest (Taiga) facts.</Text>
-          <Text style={styles.item}>3. Encyclopaedia Britannica. Taiga biome description.</Text>
-          <Text style={styles.item}>
-            4. NASA Earth Observatory resources on boreal forests and climate change.
-          </Text>
+    <ScreenEnterMotion>
+      <Animated.ScrollView
+        style={styles.page}
+        contentContainerStyle={styles.content}
+        onScroll={Animated.event([{ nativeEvent: { contentOffset: { y: scrollY } } }], {
+          useNativeDriver: true,
+        })}
+        scrollEventThrottle={16}>
+        <RevealOnScroll scrollY={scrollY}>
+          <Text style={styles.header}>References and Image Credits</Text>
         </RevealOnScroll>
 
-        <RevealOnScroll scrollY={scrollY} style={[styles.card, { width: cardWidth }]} delay={110}>
-          <Text style={styles.sectionTitle}>Image Credits Used In This Project</Text>
-          <Text style={styles.item}>- Map image: Wikimedia Commons, Map_Taiga.png.</Text>
-          <Text style={styles.item}>
-            - Plant image 1: Wikimedia Commons, Picea_mariana_Boreal_forest.jpg.
-          </Text>
-          <Text style={styles.item}>
-            - Plant image 2: Wikimedia Commons, Pinus_contorta_cones.jpg.
-          </Text>
-          <Text style={styles.item}>- Animal image 1: Wikimedia Commons, Alaska_moose.jpg.</Text>
-          <Text style={styles.item}>- Animal image 2: Wikimedia Commons, Eurasian_wolf_2.jpg.</Text>
-          <Text style={styles.item}>- Threat image: Wikimedia Commons, Forest_fire_near_Spain.jpg.</Text>
-        </RevealOnScroll>
+        <View style={styles.grid}>
+          <RevealOnScroll scrollY={scrollY} style={[styles.card, { width: cardWidth }]} delay={60}>
+            <Text style={styles.sectionTitle}>Project References</Text>
+            <Text style={styles.item}>1. National Geographic Society. Taiga Biome Overview.</Text>
+            <Text style={styles.item}>2. World Wildlife Fund (WWF). Boreal Forest (Taiga) facts.</Text>
+            <Text style={styles.item}>3. Encyclopaedia Britannica. Taiga biome description.</Text>
+            <Text style={styles.item}>
+              4. NASA Earth Observatory resources on boreal forests and climate change.
+            </Text>
+          </RevealOnScroll>
 
-        <RevealOnScroll scrollY={scrollY} style={[styles.card, { width: cardWidth }]} delay={160}>
-          <Text style={styles.sectionTitle}>Note</Text>
-          <Text style={styles.note}>
-            If your teacher requires full citation format (MLA or APA), you can convert these
-            source entries into that style and add dates accessed.
-          </Text>
-        </RevealOnScroll>
-      </View>
-    </Animated.ScrollView>
+          <RevealOnScroll scrollY={scrollY} style={[styles.card, { width: cardWidth }]} delay={110}>
+            <Text style={styles.sectionTitle}>Image Credits Used In This Project</Text>
+            <Text style={styles.item}>- Map image: Wikimedia Commons, Map_Taiga.png.</Text>
+            <Text style={styles.item}>
+              - Plant image 1: Wikimedia Commons, Picea_mariana_Boreal_forest.jpg.
+            </Text>
+            <Text style={styles.item}>
+              - Plant image 2: Wikimedia Commons, Pinus_contorta_cones.jpg.
+            </Text>
+            <Text style={styles.item}>- Animal image 1: Wikimedia Commons, Alaska_moose.jpg.</Text>
+            <Text style={styles.item}>- Animal image 2: Wikimedia Commons, Eurasian_wolf_2.jpg.</Text>
+            <Text style={styles.item}>- Threat image: Wikimedia Commons, Forest_fire_near_Spain.jpg.</Text>
+          </RevealOnScroll>
+
+          <RevealOnScroll scrollY={scrollY} style={[styles.card, { width: cardWidth }]} delay={160}>
+            <Text style={styles.sectionTitle}>Note</Text>
+            <Text style={styles.note}>
+              If your teacher requires full citation format (MLA or APA), you can convert these
+              source entries into that style and add dates accessed.
+            </Text>
+          </RevealOnScroll>
+        </View>
+      </Animated.ScrollView>
+    </ScreenEnterMotion>
   );
 }
 
