@@ -1,0 +1,82 @@
+import { ScrollView, StyleSheet, Text, View } from 'react-native';
+
+export default function ReferencesScreen() {
+  return (
+    <ScrollView style={styles.page} contentContainerStyle={styles.content}>
+      <Text style={styles.header}>References and Image Credits</Text>
+
+      <View style={styles.card}>
+        <Text style={styles.sectionTitle}>Project References (minimum 3)</Text>
+        <Text style={styles.item}>1. National Geographic Society. Taiga Biome Overview.</Text>
+        <Text style={styles.item}>2. World Wildlife Fund (WWF). Boreal Forest (Taiga) facts.</Text>
+        <Text style={styles.item}>3. Encyclopaedia Britannica. Taiga biome description.</Text>
+        <Text style={styles.item}>
+          4. NASA Earth Observatory resources on boreal forests and climate change.
+        </Text>
+      </View>
+
+      <View style={styles.card}>
+        <Text style={styles.sectionTitle}>Image Credits Used In This Project</Text>
+        <Text style={styles.item}>- Map image: Wikimedia Commons, Map_Taiga.png.</Text>
+        <Text style={styles.item}>
+          - Plant image 1: Wikimedia Commons, Picea_mariana_Boreal_forest.jpg.
+        </Text>
+        <Text style={styles.item}>- Plant image 2: Wikimedia Commons, Pinus_contorta_cones.jpg.</Text>
+        <Text style={styles.item}>- Animal image 1: Wikimedia Commons, Alaska_moose.jpg.</Text>
+        <Text style={styles.item}>- Animal image 2: Wikimedia Commons, Eurasian_wolf_2.jpg.</Text>
+        <Text style={styles.item}>
+          - Threat image: Wikimedia Commons, Forest_fire_near_Spain.jpg.
+        </Text>
+      </View>
+
+      <View style={styles.card}>
+        <Text style={styles.sectionTitle}>Note</Text>
+        <Text style={styles.note}>
+          If your teacher requires full citation format (MLA or APA), you can convert these source
+          entries into that style and add dates accessed.
+        </Text>
+      </View>
+    </ScrollView>
+  );
+}
+
+const styles = StyleSheet.create({
+  page: {
+    flex: 1,
+    backgroundColor: '#f4f9f4',
+  },
+  content: {
+    padding: 16,
+    gap: 14,
+    paddingBottom: 100,
+  },
+  header: {
+    fontSize: 29,
+    color: '#1e4f39',
+    fontWeight: '800',
+    fontFamily: 'Georgia',
+  },
+  card: {
+    backgroundColor: '#ffffff',
+    borderRadius: 14,
+    borderWidth: 1,
+    borderColor: '#d4e8d8',
+    padding: 14,
+    gap: 8,
+  },
+  sectionTitle: {
+    fontSize: 20,
+    color: '#1f5e43',
+    fontWeight: '700',
+  },
+  item: {
+    fontSize: 15,
+    color: '#2d4236',
+    lineHeight: 21,
+  },
+  note: {
+    fontSize: 15,
+    color: '#2d4236',
+    lineHeight: 21,
+  },
+});

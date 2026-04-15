@@ -1,98 +1,86 @@
-import { Image } from 'expo-image';
-import { Platform, StyleSheet } from 'react-native';
-
-import { HelloWave } from '@/components/hello-wave';
-import ParallaxScrollView from '@/components/parallax-scroll-view';
-import { ThemedText } from '@/components/themed-text';
-import { ThemedView } from '@/components/themed-view';
-import { Link } from 'expo-router';
+import { ScrollView, StyleSheet, Text, View } from 'react-native';
 
 export default function HomeScreen() {
   return (
-    <ParallaxScrollView
-      headerBackgroundColor={{ light: '#A1CEDC', dark: '#1D3D47' }}
-      headerImage={
-        <Image
-          source={require('@/assets/images/partial-react-logo.png')}
-          style={styles.reactLogo}
-        />
-      }>
-      <ThemedView style={styles.titleContainer}>
-        <ThemedText type="title">Welcome!</ThemedText>
-        <HelloWave />
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <ThemedText type="subtitle">Step 1: Try it</ThemedText>
-        <ThemedText>
-          Edit <ThemedText type="defaultSemiBold">app/(tabs)/index.tsx</ThemedText> to see changes.
-          Press{' '}
-          <ThemedText type="defaultSemiBold">
-            {Platform.select({
-              ios: 'cmd + d',
-              android: 'cmd + m',
-              web: 'F12',
-            })}
-          </ThemedText>{' '}
-          to open developer tools.
-        </ThemedText>
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <Link href="/modal">
-          <Link.Trigger>
-            <ThemedText type="subtitle">Step 2: Explore</ThemedText>
-          </Link.Trigger>
-          <Link.Preview />
-          <Link.Menu>
-            <Link.MenuAction title="Action" icon="cube" onPress={() => alert('Action pressed')} />
-            <Link.MenuAction
-              title="Share"
-              icon="square.and.arrow.up"
-              onPress={() => alert('Share pressed')}
-            />
-            <Link.Menu title="More" icon="ellipsis">
-              <Link.MenuAction
-                title="Delete"
-                icon="trash"
-                destructive
-                onPress={() => alert('Delete pressed')}
-              />
-            </Link.Menu>
-          </Link.Menu>
-        </Link>
+    <ScrollView style={styles.page} contentContainerStyle={styles.content}>
+      <View style={styles.hero}>
+        <Text style={styles.title}>Coniferous Forest Biome</Text>
+        <Text style={styles.subtitle}>A Multi-Screen Biome Project</Text>
+        <Text style={styles.intro}>
+          The coniferous forest, also called the taiga or boreal forest, is one of the largest
+          terrestrial biomes on Earth. This project explores its climate and distribution, key plant
+          and animal adaptations, major human impacts, and why this biome is worth visiting and
+          protecting.
+        </Text>
+      </View>
 
-        <ThemedText>
-          {`Tap the Explore tab to learn more about what's included in this starter app.`}
-        </ThemedText>
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <ThemedText type="subtitle">Step 3: Get a fresh start</ThemedText>
-        <ThemedText>
-          {`When you're ready, run `}
-          <ThemedText type="defaultSemiBold">npm run reset-project</ThemedText> to get a fresh{' '}
-          <ThemedText type="defaultSemiBold">app</ThemedText> directory. This will move the current{' '}
-          <ThemedText type="defaultSemiBold">app</ThemedText> to{' '}
-          <ThemedText type="defaultSemiBold">app-example</ThemedText>.
-        </ThemedText>
-      </ThemedView>
-    </ParallaxScrollView>
+      <View style={styles.card}>
+        <Text style={styles.cardTitle}>How To Use This Website</Text>
+        <Text style={styles.bullet}>- Open tabs along the bottom to switch between screens.</Text>
+        <Text style={styles.bullet}>- Biome: characteristics, locations, and terrestrial vs aquatic comparison.</Text>
+        <Text style={styles.bullet}>- Plants: 5 coniferous forest plants and their adaptations.</Text>
+        <Text style={styles.bullet}>- Animals: 5 coniferous forest animals and their adaptations.</Text>
+        <Text style={styles.bullet}>- Impact: threats, causes/effects, and reasons to visit.</Text>
+        <Text style={styles.bullet}>- Sources: references and image credits.</Text>
+      </View>
+    </ScrollView>
   );
 }
 
 const styles = StyleSheet.create({
-  titleContainer: {
-    flexDirection: 'row',
-    alignItems: 'center',
+  page: {
+    flex: 1,
+    backgroundColor: '#f4f9f4',
+  },
+  content: {
+    padding: 18,
+    gap: 14,
+    paddingBottom: 100,
+  },
+  hero: {
+    backgroundColor: '#1f5e43',
+    borderRadius: 18,
+    padding: 20,
+    shadowColor: '#000',
+    shadowOpacity: 0.12,
+    shadowRadius: 10,
+    shadowOffset: { width: 0, height: 4 },
+  },
+  title: {
+    color: '#f2fff5',
+    fontSize: 32,
+    fontWeight: '800',
+    fontFamily: 'Georgia',
+  },
+  subtitle: {
+    color: '#d7f3df',
+    marginTop: 6,
+    fontSize: 17,
+    fontWeight: '700',
+  },
+  intro: {
+    marginTop: 14,
+    color: '#f0fff3',
+    lineHeight: 23,
+    fontSize: 16,
+  },
+  card: {
+    backgroundColor: '#ffffff',
+    borderRadius: 14,
+    borderWidth: 1,
+    borderColor: '#d4e8d8',
+    padding: 16,
     gap: 8,
   },
-  stepContainer: {
-    gap: 8,
-    marginBottom: 8,
+  cardTitle: {
+    fontSize: 20,
+    fontWeight: '700',
+    color: '#214c38',
+    marginBottom: 4,
   },
-  reactLogo: {
-    height: 178,
-    width: 290,
-    bottom: 0,
-    left: 0,
-    position: 'absolute',
+  bullet: {
+    color: '#2c4437',
+    fontSize: 15,
+    lineHeight: 21,
   },
 });
