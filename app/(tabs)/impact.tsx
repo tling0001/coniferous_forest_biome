@@ -1,17 +1,29 @@
-import { Image } from 'expo-image';
-import { ScrollView, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
+import { useRef } from 'react';
+import { Animated, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
+
+import { AdaptiveImage } from '@/components/adaptive-image';
+import { RevealOnScroll } from '@/components/reveal-on-scroll';
 
 export default function ImpactScreen() {
   const { width } = useWindowDimensions();
   const columns = width >= 1400 ? 3 : width >= 900 ? 2 : 1;
   const cardWidth = columns === 1 ? '100%' : columns === 2 ? '48.8%' : '32.2%';
+  const scrollY = useRef(new Animated.Value(0)).current;
 
   return (
-    <ScrollView style={styles.page} contentContainerStyle={styles.content}>
-      <Text style={styles.header}>Threats, Human Impact, and Visiting</Text>
+    <Animated.ScrollView
+      style={styles.page}
+      contentContainerStyle={styles.content}
+      onScroll={Animated.event([{ nativeEvent: { contentOffset: { y: scrollY } } }], {
+        useNativeDriver: true,
+      })}
+      scrollEventThrottle={16}>
+      <RevealOnScroll scrollY={scrollY}>
+        <Text style={styles.header}>Threats, Human Impact, and Visiting</Text>
+      </RevealOnScroll>
 
       <View style={styles.grid}>
-        <View style={[styles.card, { width: cardWidth }]}>
+        <RevealOnScroll scrollY={scrollY} style={[styles.card, { width: cardWidth }]} delay={60}>
           <Text style={styles.cardTitle}>Threats to the Coniferous Forest</Text>
           <Text style={styles.text}>
             1. Deforestation and logging: large clear-cuts fragment habitat and reduce
@@ -27,9 +39,9 @@ export default function ImpactScreen() {
           <Text style={styles.text}>
             4. Peatland drainage: releases stored carbon and damages wetland ecosystems.
           </Text>
-        </View>
+        </RevealOnScroll>
 
-        <View style={[styles.card, { width: cardWidth }]}>
+        <RevealOnScroll scrollY={scrollY} style={[styles.card, { width: cardWidth }]} delay={110}>
           <Text style={styles.cardTitle}>Causes and Effects</Text>
           <Text style={styles.text}>
             Causes include demand for timber, fossil fuel extraction, road expansion, and
@@ -40,16 +52,14 @@ export default function ImpactScreen() {
             faster release of carbon that can accelerate global warming.
           </Text>
           <Text style={styles.caption}>Wildfire in a forested landscape.</Text>
-          <Image
+          <AdaptiveImage
             style={styles.image}
-            contentFit="cover"
-            source={{
-              uri: 'https://upload.wikimedia.org/wikipedia/commons/thumb/4/48/Forest_fire_near_Spain.jpg/1280px-Forest_fire_near_Spain.jpg',
-            }}
+            uri="https://upload.wikimedia.org/wikipedia/commons/thumb/4/48/Forest_fire_near_Spain.jpg/1280px-Forest_fire_near_Spain.jpg"
+            captionFallback="Wildfire in a forested landscape."
           />
-        </View>
+        </RevealOnScroll>
 
-        <View style={[styles.card, { width: cardWidth }]}>
+        <RevealOnScroll scrollY={scrollY} style={[styles.card, { width: cardWidth }]} delay={160}>
           <Text style={styles.cardTitle}>Why Visit This Biome?</Text>
           <Text style={styles.text}>
             1. Scenic landscapes with evergreen forests, mountain lakes, and wildlife viewing.
@@ -65,9 +75,9 @@ export default function ImpactScreen() {
             4. Cultural significance for Indigenous communities and local economies tied to the
             land.
           </Text>
-        </View>
+        </RevealOnScroll>
       </View>
-    </ScrollView>
+    </Animated.ScrollView>
   );
 }
 

@@ -1,14 +1,26 @@
-import { ScrollView, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
+import { useRef } from 'react';
+import { Animated, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
+
+import { RevealOnScroll } from '@/components/reveal-on-scroll';
 
 export default function HomeScreen() {
   const { width } = useWindowDimensions();
   const columns = width >= 1400 ? 3 : width >= 900 ? 2 : 1;
   const cardWidth = columns === 1 ? '100%' : columns === 2 ? '48.8%' : '32.2%';
+  const scrollY = useRef(new Animated.Value(0)).current;
 
   return (
-    <ScrollView style={styles.page} contentContainerStyle={styles.content}>
+    <Animated.ScrollView
+      style={styles.page}
+      contentContainerStyle={styles.content}
+      onScroll={Animated.event([{ nativeEvent: { contentOffset: { y: scrollY } } }], {
+        useNativeDriver: true,
+      })}
+      scrollEventThrottle={16}>
       <View style={styles.grid}>
-        <View style={[styles.hero, { width: cardWidth }, columns === 1 ? null : styles.heroWide]}>
+        <RevealOnScroll
+          scrollY={scrollY}
+          style={[styles.hero, { width: cardWidth }, columns === 1 ? null : styles.heroWide]}>
           <Text style={styles.title}>Coniferous Forest Biome</Text>
           <Text style={styles.subtitle}>Taiga Ecosystems Across the Northern Hemisphere</Text>
           <Text style={styles.intro}>
@@ -17,9 +29,9 @@ export default function HomeScreen() {
             plant and animal adaptations, major human impacts, and why this biome is worth visiting
             and protecting.
           </Text>
-        </View>
+        </RevealOnScroll>
 
-        <View style={[styles.card, { width: cardWidth }]}>
+        <RevealOnScroll scrollY={scrollY} style={[styles.card, { width: cardWidth }]} delay={100}>
           <Text style={styles.cardTitle}>Overview</Text>
           <Text style={styles.bullet}>
             Discover where coniferous forests are found, what conditions shape them, and how
@@ -29,9 +41,9 @@ export default function HomeScreen() {
             Explore dedicated pages for biome characteristics, plant and animal adaptations, human
             impact, conservation concerns, and source material.
           </Text>
-        </View>
+        </RevealOnScroll>
       </View>
-    </ScrollView>
+    </Animated.ScrollView>
   );
 }
 

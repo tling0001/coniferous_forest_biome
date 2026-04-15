@@ -1,23 +1,35 @@
+import { Ionicons } from '@expo/vector-icons';
 import { Tabs } from 'expo-router';
 import React from 'react';
-import { Ionicons } from '@expo/vector-icons';
+import { useWindowDimensions } from 'react-native';
 
 export default function TabLayout() {
+  const { width, height } = useWindowDimensions();
+  const isLandscape = width > height;
+
   return (
     <Tabs
       screenOptions={{
         tabBarActiveTintColor: '#1f5e43',
         tabBarInactiveTintColor: '#4c6a58',
         headerShown: false,
+        tabBarPosition: isLandscape ? 'left' : 'bottom',
+        tabBarVariant: isLandscape ? 'material' : 'uikit',
+        animation: isLandscape ? 'shift' : 'fade',
+        unmountOnBlur: true,
         tabBarStyle: {
           backgroundColor: '#e8f2ea',
           borderTopColor: '#c4d7c6',
-          height: 66,
-          paddingBottom: 8,
-          paddingTop: 8,
+          borderRightColor: '#c4d7c6',
+          borderRightWidth: isLandscape ? 1 : 0,
+          borderTopWidth: isLandscape ? 0 : 1,
+          width: isLandscape ? 108 : undefined,
+          height: isLandscape ? '100%' : 66,
+          paddingBottom: isLandscape ? 12 : 8,
+          paddingTop: isLandscape ? 20 : 8,
         },
         tabBarLabelStyle: {
-          fontSize: 11,
+          fontSize: isLandscape ? 12 : 11,
           fontFamily: 'Trebuchet MS',
         },
       }}>

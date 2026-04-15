@@ -1,5 +1,8 @@
-import { Image } from 'expo-image';
-import { ScrollView, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
+import { useRef } from 'react';
+import { Animated, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
+
+import { AdaptiveImage } from '@/components/adaptive-image';
+import { RevealOnScroll } from '@/components/reveal-on-scroll';
 
 const plants = [
   {
@@ -38,41 +41,50 @@ export default function PlantsScreen() {
   const { width } = useWindowDimensions();
   const columns = width >= 1400 ? 3 : width >= 900 ? 2 : 1;
   const cardWidth = columns === 1 ? '100%' : columns === 2 ? '48.8%' : '32.2%';
+  const scrollY = useRef(new Animated.Value(0)).current;
 
   return (
-    <ScrollView style={styles.page} contentContainerStyle={styles.content}>
-      <Text style={styles.header}>Plants of the Coniferous Forest</Text>
+    <Animated.ScrollView
+      style={styles.page}
+      contentContainerStyle={styles.content}
+      onScroll={Animated.event([{ nativeEvent: { contentOffset: { y: scrollY } } }], {
+        useNativeDriver: true,
+      })}
+      scrollEventThrottle={16}>
+      <RevealOnScroll scrollY={scrollY}>
+        <Text style={styles.header}>Plants of the Coniferous Forest</Text>
+      </RevealOnScroll>
 
       <View style={styles.grid}>
-        <View style={[styles.card, { width: cardWidth }]}>
+        <RevealOnScroll scrollY={scrollY} style={[styles.card, { width: cardWidth }]} delay={60}>
           <Text style={styles.cardTitle}>Plant Gallery</Text>
-          <Image
+          <AdaptiveImage
             style={styles.image}
-            contentFit="cover"
-            source={{
-              uri: 'https://upload.wikimedia.org/wikipedia/commons/thumb/a/a0/Picea_mariana_Boreal_forest.jpg/1280px-Picea_mariana_Boreal_forest.jpg',
-            }}
+            uri="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a0/Picea_mariana_Boreal_forest.jpg/1280px-Picea_mariana_Boreal_forest.jpg"
+            captionFallback="Black spruce in boreal forest conditions."
           />
           <Text style={styles.caption}>Black spruce in boreal forest conditions.</Text>
-          <Image
+          <AdaptiveImage
             style={styles.image}
-            contentFit="cover"
-            source={{
-              uri: 'https://upload.wikimedia.org/wikipedia/commons/thumb/4/44/Pinus_contorta_cones.jpg/1280px-Pinus_contorta_cones.jpg',
-            }}
+            uri="https://upload.wikimedia.org/wikipedia/commons/thumb/4/44/Pinus_contorta_cones.jpg/1280px-Pinus_contorta_cones.jpg"
+            captionFallback="Lodgepole pine cones adapted to disturbance."
           />
           <Text style={styles.caption}>Lodgepole pine cones adapted to disturbance.</Text>
-        </View>
+        </RevealOnScroll>
 
-        {plants.map((plant) => (
-          <View key={plant.name} style={[styles.card, { width: cardWidth }]}>
+        {plants.map((plant, index) => (
+          <RevealOnScroll
+            key={plant.name}
+            scrollY={scrollY}
+            style={[styles.card, { width: cardWidth }]}
+            delay={110 + index * 35}>
             <Text style={styles.name}>{plant.name}</Text>
             <Text style={styles.text}>Adaptation: {plant.adaptation}</Text>
             <Text style={styles.text}>How it helps survival: {plant.survival}</Text>
-          </View>
+          </RevealOnScroll>
         ))}
       </View>
-    </ScrollView>
+    </Animated.ScrollView>
   );
 }
 

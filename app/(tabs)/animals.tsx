@@ -1,5 +1,8 @@
-import { Image } from 'expo-image';
-import { ScrollView, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
+import { useRef } from 'react';
+import { Animated, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
+
+import { AdaptiveImage } from '@/components/adaptive-image';
+import { RevealOnScroll } from '@/components/reveal-on-scroll';
 
 const animals = [
   {
@@ -38,41 +41,50 @@ export default function AnimalsScreen() {
   const { width } = useWindowDimensions();
   const columns = width >= 1400 ? 3 : width >= 900 ? 2 : 1;
   const cardWidth = columns === 1 ? '100%' : columns === 2 ? '48.8%' : '32.2%';
+  const scrollY = useRef(new Animated.Value(0)).current;
 
   return (
-    <ScrollView style={styles.page} contentContainerStyle={styles.content}>
-      <Text style={styles.header}>Animals of the Coniferous Forest</Text>
+    <Animated.ScrollView
+      style={styles.page}
+      contentContainerStyle={styles.content}
+      onScroll={Animated.event([{ nativeEvent: { contentOffset: { y: scrollY } } }], {
+        useNativeDriver: true,
+      })}
+      scrollEventThrottle={16}>
+      <RevealOnScroll scrollY={scrollY}>
+        <Text style={styles.header}>Animals of the Coniferous Forest</Text>
+      </RevealOnScroll>
 
       <View style={styles.grid}>
-        <View style={[styles.card, { width: cardWidth }]}>
+        <RevealOnScroll scrollY={scrollY} style={[styles.card, { width: cardWidth }]} delay={60}>
           <Text style={styles.cardTitle}>Wildlife Gallery</Text>
-          <Image
+          <AdaptiveImage
             style={styles.image}
-            contentFit="cover"
-            source={{
-              uri: 'https://upload.wikimedia.org/wikipedia/commons/thumb/2/2f/Alaska_moose.jpg/1280px-Alaska_moose.jpg',
-            }}
+            uri="https://upload.wikimedia.org/wikipedia/commons/thumb/2/2f/Alaska_moose.jpg/1280px-Alaska_moose.jpg"
+            captionFallback="Moose adapted for cold forests and wetlands."
           />
           <Text style={styles.caption}>Moose adapted for cold forests and wetlands.</Text>
-          <Image
+          <AdaptiveImage
             style={styles.image}
-            contentFit="cover"
-            source={{
-              uri: 'https://upload.wikimedia.org/wikipedia/commons/thumb/6/68/Eurasian_wolf_2.jpg/1280px-Eurasian_wolf_2.jpg',
-            }}
+            uri="https://upload.wikimedia.org/wikipedia/commons/thumb/6/68/Eurasian_wolf_2.jpg/1280px-Eurasian_wolf_2.jpg"
+            captionFallback="Gray wolf with thick fur and social hunting behavior."
           />
           <Text style={styles.caption}>Gray wolf with thick fur and social hunting behavior.</Text>
-        </View>
+        </RevealOnScroll>
 
-        {animals.map((animal) => (
-          <View key={animal.name} style={[styles.card, { width: cardWidth }]}>
+        {animals.map((animal, index) => (
+          <RevealOnScroll
+            key={animal.name}
+            scrollY={scrollY}
+            style={[styles.card, { width: cardWidth }]}
+            delay={110 + index * 35}>
             <Text style={styles.name}>{animal.name}</Text>
             <Text style={styles.text}>Adaptation: {animal.adaptation}</Text>
             <Text style={styles.text}>How it helps survival: {animal.survival}</Text>
-          </View>
+          </RevealOnScroll>
         ))}
       </View>
-    </ScrollView>
+    </Animated.ScrollView>
   );
 }
 
