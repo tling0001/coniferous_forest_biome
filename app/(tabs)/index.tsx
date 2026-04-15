@@ -1,29 +1,35 @@
-import { ScrollView, StyleSheet, Text, View } from 'react-native';
+import { ScrollView, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
 
 export default function HomeScreen() {
+  const { width } = useWindowDimensions();
+  const columns = width >= 1400 ? 3 : width >= 900 ? 2 : 1;
+  const cardWidth = columns === 1 ? '100%' : columns === 2 ? '48.8%' : '32.2%';
+
   return (
     <ScrollView style={styles.page} contentContainerStyle={styles.content}>
-      <View style={styles.hero}>
-        <Text style={styles.title}>Coniferous Forest Biome</Text>
-        <Text style={styles.subtitle}>Taiga Ecosystems Across the Northern Hemisphere</Text>
-        <Text style={styles.intro}>
-          The coniferous forest, also called the taiga or boreal forest, is one of the largest
-          terrestrial biomes on Earth. This website explores its climate and distribution, key plant
-          and animal adaptations, major human impacts, and why this biome is worth visiting and
-          protecting.
-        </Text>
-      </View>
+      <View style={styles.grid}>
+        <View style={[styles.hero, { width: cardWidth }, columns === 1 ? null : styles.heroWide]}>
+          <Text style={styles.title}>Coniferous Forest Biome</Text>
+          <Text style={styles.subtitle}>Taiga Ecosystems Across the Northern Hemisphere</Text>
+          <Text style={styles.intro}>
+            The coniferous forest, also called the taiga or boreal forest, is one of the largest
+            terrestrial biomes on Earth. This website explores its climate and distribution, key
+            plant and animal adaptations, major human impacts, and why this biome is worth visiting
+            and protecting.
+          </Text>
+        </View>
 
-      <View style={styles.card}>
-        <Text style={styles.cardTitle}>Overview</Text>
-        <Text style={styles.bullet}>
-          Discover where coniferous forests are found, what conditions shape them, and how species
-          survive in long winters with short growing seasons.
-        </Text>
-        <Text style={styles.bullet}>
-          Explore dedicated pages for biome characteristics, plant and animal adaptations, human
-          impact, conservation concerns, and source material.
-        </Text>
+        <View style={[styles.card, { width: cardWidth }]}>
+          <Text style={styles.cardTitle}>Overview</Text>
+          <Text style={styles.bullet}>
+            Discover where coniferous forests are found, what conditions shape them, and how
+            species survive in long winters with short growing seasons.
+          </Text>
+          <Text style={styles.bullet}>
+            Explore dedicated pages for biome characteristics, plant and animal adaptations, human
+            impact, conservation concerns, and source material.
+          </Text>
+        </View>
       </View>
     </ScrollView>
   );
@@ -39,6 +45,12 @@ const styles = StyleSheet.create({
     gap: 14,
     paddingBottom: 100,
   },
+  grid: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    justifyContent: 'space-between',
+    gap: 14,
+  },
   hero: {
     backgroundColor: '#1f5e43',
     borderRadius: 18,
@@ -47,6 +59,9 @@ const styles = StyleSheet.create({
     shadowOpacity: 0.12,
     shadowRadius: 10,
     shadowOffset: { width: 0, height: 4 },
+  },
+  heroWide: {
+    minHeight: 290,
   },
   title: {
     color: '#f2fff5',
