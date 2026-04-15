@@ -10,40 +10,42 @@ export default function HomeScreen() {
   const scrollY = useRef(new Animated.Value(0)).current;
 
   return (
-    <Animated.ScrollView
-      style={styles.page}
-      contentContainerStyle={styles.content}
-      onScroll={Animated.event([{ nativeEvent: { contentOffset: { y: scrollY } } }], {
-        useNativeDriver: true,
-      })}
-      scrollEventThrottle={16}>
-      <View style={styles.grid}>
-        <RevealOnScroll
-          scrollY={scrollY}
-          style={[styles.hero, { width: cardWidth }, columns === 1 ? null : styles.heroWide]}>
-          <Text style={styles.title}>Coniferous Forest Biome</Text>
-          <Text style={styles.subtitle}>Taiga Ecosystems Across the Northern Hemisphere</Text>
-          <Text style={styles.intro}>
-            The coniferous forest, also called the taiga or boreal forest, is one of the largest
-            terrestrial biomes on Earth. This website explores its climate and distribution, key
-            plant and animal adaptations, major human impacts, and why this biome is worth visiting
-            and protecting.
-          </Text>
-        </RevealOnScroll>
+    <ScreenEnterMotion>
+      <Animated.ScrollView
+        style={styles.page}
+        contentContainerStyle={styles.content}
+        onScroll={Animated.event([{ nativeEvent: { contentOffset: { y: scrollY } } }], {
+          useNativeDriver: true,
+        })}
+        scrollEventThrottle={16}>
+        <View style={styles.grid}>
+          <RevealOnScroll
+            scrollY={scrollY}
+            style={[styles.hero, { width: cardWidth }, columns === 1 ? null : styles.heroWide]}>
+            <Text style={styles.title}>Coniferous Forest Biome</Text>
+            <Text style={styles.subtitle}>Taiga Ecosystems Across the Northern Hemisphere</Text>
+            <Text style={styles.intro}>
+              The coniferous forest, also called the taiga or boreal forest, is one of the largest
+              terrestrial biomes on Earth. This website explores its climate and distribution, key
+              plant and animal adaptations, major human impacts, and why this biome is worth
+              visiting and protecting.
+            </Text>
+          </RevealOnScroll>
 
-        <RevealOnScroll scrollY={scrollY} style={[styles.card, { width: cardWidth }]} delay={100}>
-          <Text style={styles.cardTitle}>Overview</Text>
-          <Text style={styles.bullet}>
-            Discover where coniferous forests are found, what conditions shape them, and how
-            species survive in long winters with short growing seasons.
-          </Text>
-          <Text style={styles.bullet}>
-            Explore dedicated pages for biome characteristics, plant and animal adaptations, human
-            impact, conservation concerns, and source material.
-          </Text>
-        </RevealOnScroll>
-      </View>
-    </Animated.ScrollView>
+          <RevealOnScroll scrollY={scrollY} style={[styles.card, { width: cardWidth }]} delay={100}>
+            <Text style={styles.cardTitle}>Overview</Text>
+            <Text style={styles.bullet}>
+              Discover where coniferous forests are found, what conditions shape them, and how
+              species survive in long winters with short growing seasons.
+            </Text>
+            <Text style={styles.bullet}>
+              Explore dedicated pages for biome characteristics, plant and animal adaptations, human
+              impact, conservation concerns, and source material.
+            </Text>
+          </RevealOnScroll>
+        </View>
+      </Animated.ScrollView>
+    </ScreenEnterMotion>
   );
 }
 

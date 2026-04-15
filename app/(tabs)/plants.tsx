@@ -3,6 +3,7 @@ import { Animated, StyleSheet, Text, useWindowDimensions, View } from 'react-nat
 
 import { AdaptiveImage } from '@/components/adaptive-image';
 import { RevealOnScroll } from '@/components/reveal-on-scroll';
+import { ScreenEnterMotion } from '@/components/screen-enter-motion';
 
 const plants = [
   {
@@ -44,47 +45,49 @@ export default function PlantsScreen() {
   const scrollY = useRef(new Animated.Value(0)).current;
 
   return (
-    <Animated.ScrollView
-      style={styles.page}
-      contentContainerStyle={styles.content}
-      onScroll={Animated.event([{ nativeEvent: { contentOffset: { y: scrollY } } }], {
-        useNativeDriver: true,
-      })}
-      scrollEventThrottle={16}>
-      <RevealOnScroll scrollY={scrollY}>
-        <Text style={styles.header}>Plants of the Coniferous Forest</Text>
-      </RevealOnScroll>
-
-      <View style={styles.grid}>
-        <RevealOnScroll scrollY={scrollY} style={[styles.card, { width: cardWidth }]} delay={60}>
-          <Text style={styles.cardTitle}>Plant Gallery</Text>
-          <AdaptiveImage
-            style={styles.image}
-            uri="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a0/Picea_mariana_Boreal_forest.jpg/1280px-Picea_mariana_Boreal_forest.jpg"
-            captionFallback="Black spruce in boreal forest conditions."
-          />
-          <Text style={styles.caption}>Black spruce in boreal forest conditions.</Text>
-          <AdaptiveImage
-            style={styles.image}
-            uri="https://upload.wikimedia.org/wikipedia/commons/thumb/4/44/Pinus_contorta_cones.jpg/1280px-Pinus_contorta_cones.jpg"
-            captionFallback="Lodgepole pine cones adapted to disturbance."
-          />
-          <Text style={styles.caption}>Lodgepole pine cones adapted to disturbance.</Text>
+    <ScreenEnterMotion>
+      <Animated.ScrollView
+        style={styles.page}
+        contentContainerStyle={styles.content}
+        onScroll={Animated.event([{ nativeEvent: { contentOffset: { y: scrollY } } }], {
+          useNativeDriver: true,
+        })}
+        scrollEventThrottle={16}>
+        <RevealOnScroll scrollY={scrollY}>
+          <Text style={styles.header}>Plants of the Coniferous Forest</Text>
         </RevealOnScroll>
 
-        {plants.map((plant, index) => (
-          <RevealOnScroll
-            key={plant.name}
-            scrollY={scrollY}
-            style={[styles.card, { width: cardWidth }]}
-            delay={110 + index * 35}>
-            <Text style={styles.name}>{plant.name}</Text>
-            <Text style={styles.text}>Adaptation: {plant.adaptation}</Text>
-            <Text style={styles.text}>How it helps survival: {plant.survival}</Text>
+        <View style={styles.grid}>
+          <RevealOnScroll scrollY={scrollY} style={[styles.card, { width: cardWidth }]} delay={60}>
+            <Text style={styles.cardTitle}>Plant Gallery</Text>
+            <AdaptiveImage
+              style={styles.image}
+              uri="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a0/Picea_mariana_Boreal_forest.jpg/1280px-Picea_mariana_Boreal_forest.jpg"
+              captionFallback="Black spruce in boreal forest conditions."
+            />
+            <Text style={styles.caption}>Black spruce in boreal forest conditions.</Text>
+            <AdaptiveImage
+              style={styles.image}
+              uri="https://upload.wikimedia.org/wikipedia/commons/thumb/4/44/Pinus_contorta_cones.jpg/1280px-Pinus_contorta_cones.jpg"
+              captionFallback="Lodgepole pine cones adapted to disturbance."
+            />
+            <Text style={styles.caption}>Lodgepole pine cones adapted to disturbance.</Text>
           </RevealOnScroll>
-        ))}
-      </View>
-    </Animated.ScrollView>
+
+          {plants.map((plant, index) => (
+            <RevealOnScroll
+              key={plant.name}
+              scrollY={scrollY}
+              style={[styles.card, { width: cardWidth }]}
+              delay={110 + index * 35}>
+              <Text style={styles.name}>{plant.name}</Text>
+              <Text style={styles.text}>Adaptation: {plant.adaptation}</Text>
+              <Text style={styles.text}>How it helps survival: {plant.survival}</Text>
+            </RevealOnScroll>
+          ))}
+        </View>
+      </Animated.ScrollView>
+    </ScreenEnterMotion>
   );
 }
 

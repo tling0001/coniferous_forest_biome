@@ -3,6 +3,7 @@ import { Animated, StyleSheet, Text, useWindowDimensions, View } from 'react-nat
 
 import { AdaptiveImage } from '@/components/adaptive-image';
 import { RevealOnScroll } from '@/components/reveal-on-scroll';
+import { ScreenEnterMotion } from '@/components/screen-enter-motion';
 
 const animals = [
   {
@@ -44,47 +45,49 @@ export default function AnimalsScreen() {
   const scrollY = useRef(new Animated.Value(0)).current;
 
   return (
-    <Animated.ScrollView
-      style={styles.page}
-      contentContainerStyle={styles.content}
-      onScroll={Animated.event([{ nativeEvent: { contentOffset: { y: scrollY } } }], {
-        useNativeDriver: true,
-      })}
-      scrollEventThrottle={16}>
-      <RevealOnScroll scrollY={scrollY}>
-        <Text style={styles.header}>Animals of the Coniferous Forest</Text>
-      </RevealOnScroll>
-
-      <View style={styles.grid}>
-        <RevealOnScroll scrollY={scrollY} style={[styles.card, { width: cardWidth }]} delay={60}>
-          <Text style={styles.cardTitle}>Wildlife Gallery</Text>
-          <AdaptiveImage
-            style={styles.image}
-            uri="https://upload.wikimedia.org/wikipedia/commons/thumb/2/2f/Alaska_moose.jpg/1280px-Alaska_moose.jpg"
-            captionFallback="Moose adapted for cold forests and wetlands."
-          />
-          <Text style={styles.caption}>Moose adapted for cold forests and wetlands.</Text>
-          <AdaptiveImage
-            style={styles.image}
-            uri="https://upload.wikimedia.org/wikipedia/commons/thumb/6/68/Eurasian_wolf_2.jpg/1280px-Eurasian_wolf_2.jpg"
-            captionFallback="Gray wolf with thick fur and social hunting behavior."
-          />
-          <Text style={styles.caption}>Gray wolf with thick fur and social hunting behavior.</Text>
+    <ScreenEnterMotion>
+      <Animated.ScrollView
+        style={styles.page}
+        contentContainerStyle={styles.content}
+        onScroll={Animated.event([{ nativeEvent: { contentOffset: { y: scrollY } } }], {
+          useNativeDriver: true,
+        })}
+        scrollEventThrottle={16}>
+        <RevealOnScroll scrollY={scrollY}>
+          <Text style={styles.header}>Animals of the Coniferous Forest</Text>
         </RevealOnScroll>
 
-        {animals.map((animal, index) => (
-          <RevealOnScroll
-            key={animal.name}
-            scrollY={scrollY}
-            style={[styles.card, { width: cardWidth }]}
-            delay={110 + index * 35}>
-            <Text style={styles.name}>{animal.name}</Text>
-            <Text style={styles.text}>Adaptation: {animal.adaptation}</Text>
-            <Text style={styles.text}>How it helps survival: {animal.survival}</Text>
+        <View style={styles.grid}>
+          <RevealOnScroll scrollY={scrollY} style={[styles.card, { width: cardWidth }]} delay={60}>
+            <Text style={styles.cardTitle}>Wildlife Gallery</Text>
+            <AdaptiveImage
+              style={styles.image}
+              uri="https://upload.wikimedia.org/wikipedia/commons/thumb/2/2f/Alaska_moose.jpg/1280px-Alaska_moose.jpg"
+              captionFallback="Moose adapted for cold forests and wetlands."
+            />
+            <Text style={styles.caption}>Moose adapted for cold forests and wetlands.</Text>
+            <AdaptiveImage
+              style={styles.image}
+              uri="https://upload.wikimedia.org/wikipedia/commons/thumb/6/68/Eurasian_wolf_2.jpg/1280px-Eurasian_wolf_2.jpg"
+              captionFallback="Gray wolf with thick fur and social hunting behavior."
+            />
+            <Text style={styles.caption}>Gray wolf with thick fur and social hunting behavior.</Text>
           </RevealOnScroll>
-        ))}
-      </View>
-    </Animated.ScrollView>
+
+          {animals.map((animal, index) => (
+            <RevealOnScroll
+              key={animal.name}
+              scrollY={scrollY}
+              style={[styles.card, { width: cardWidth }]}
+              delay={110 + index * 35}>
+              <Text style={styles.name}>{animal.name}</Text>
+              <Text style={styles.text}>Adaptation: {animal.adaptation}</Text>
+              <Text style={styles.text}>How it helps survival: {animal.survival}</Text>
+            </RevealOnScroll>
+          ))}
+        </View>
+      </Animated.ScrollView>
+    </ScreenEnterMotion>
   );
 }
 

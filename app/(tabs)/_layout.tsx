@@ -16,7 +16,6 @@ export default function TabLayout() {
         tabBarPosition: isLandscape ? 'left' : 'bottom',
         tabBarVariant: isLandscape ? 'material' : 'uikit',
         animation: isLandscape ? 'shift' : 'fade',
-        unmountOnBlur: true,
         tabBarStyle: {
           backgroundColor: '#e8f2ea',
           borderTopColor: '#c4d7c6',

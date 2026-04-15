@@ -3,6 +3,7 @@ import { Animated, StyleSheet, Text, useWindowDimensions, View } from 'react-nat
 
 import { AdaptiveImage } from '@/components/adaptive-image';
 import { RevealOnScroll } from '@/components/reveal-on-scroll';
+import { ScreenEnterMotion } from '@/components/screen-enter-motion';
 
 export default function BiomeScreen() {
   const { width } = useWindowDimensions();
@@ -11,49 +12,50 @@ export default function BiomeScreen() {
   const scrollY = useRef(new Animated.Value(0)).current;
 
   return (
-    <Animated.ScrollView
-      style={styles.page}
-      contentContainerStyle={styles.content}
-      onScroll={Animated.event([{ nativeEvent: { contentOffset: { y: scrollY } } }], {
-        useNativeDriver: true,
-      })}
-      scrollEventThrottle={16}>
-      <RevealOnScroll scrollY={scrollY}>
-        <Text style={styles.header}>Biome Characteristics and Location</Text>
-      </RevealOnScroll>
-
-      <View style={styles.grid}>
-        <RevealOnScroll scrollY={scrollY} style={[styles.card, { width: cardWidth }]} delay={60}>
-          <Text style={styles.cardTitle}>Coniferous Forest Overview</Text>
-          <Text style={styles.text}>
-            The coniferous forest is mostly a terrestrial biome dominated by evergreen trees such as
-            spruce, fir, and pine. It has long, cold winters and short, mild summers.
-          </Text>
-          <Text style={styles.text}>Average temperature: about -10 C to 15 C across the year.</Text>
-          <Text style={styles.text}>
-            Average precipitation: about 30 to 85 cm per year, mostly snow.
-          </Text>
-          <Text style={styles.text}>
-            Seasons: yes, with dramatic differences between winter and summer.
-          </Text>
+    <ScreenEnterMotion>
+      <Animated.ScrollView
+        style={styles.page}
+        contentContainerStyle={styles.content}
+        onScroll={Animated.event([{ nativeEvent: { contentOffset: { y: scrollY } } }], {
+          useNativeDriver: true,
+        })}
+        scrollEventThrottle={16}>
+        <RevealOnScroll scrollY={scrollY}>
+          <Text style={styles.header}>Biome Characteristics and Location</Text>
         </RevealOnScroll>
 
-        <RevealOnScroll scrollY={scrollY} style={[styles.card, { width: cardWidth }]} delay={110}>
-          <Text style={styles.cardTitle}>Distribution and World Locations</Text>
-          <Text style={styles.text}>
-            Coniferous forests are found mainly in North America, Europe, and Asia, especially in
-            Canada, Alaska (United States), Scandinavia (Norway, Sweden, Finland), and Russia.
-          </Text>
-          <Text style={styles.caption}>Map of global taiga/coniferous forest distribution</Text>
-          <AdaptiveImage
-            style={styles.map}
-            uri="https://upload.wikimedia.org/wikipedia/commons/thumb/6/64/Map_Taiga.png/1280px-Map_Taiga.png"
-            captionFallback="Map of global taiga and coniferous forest distribution."
-          />
-        </RevealOnScroll>
+        <View style={styles.grid}>
+          <RevealOnScroll scrollY={scrollY} style={[styles.card, { width: cardWidth }]} delay={60}>
+            <Text style={styles.cardTitle}>Coniferous Forest Overview</Text>
+            <Text style={styles.text}>
+              The coniferous forest is mostly a terrestrial biome dominated by evergreen trees such
+              as spruce, fir, and pine. It has long, cold winters and short, mild summers.
+            </Text>
+            <Text style={styles.text}>Average temperature: about -10 C to 15 C across the year.</Text>
+            <Text style={styles.text}>
+              Average precipitation: about 30 to 85 cm per year, mostly snow.
+            </Text>
+            <Text style={styles.text}>
+              Seasons: yes, with dramatic differences between winter and summer.
+            </Text>
+          </RevealOnScroll>
 
-        <RevealOnScroll scrollY={scrollY} style={[styles.card, { width: cardWidth }]} delay={160}>
-          <Text style={styles.cardTitle}>Terrestrial and Aquatic Comparison</Text>
+          <RevealOnScroll scrollY={scrollY} style={[styles.card, { width: cardWidth }]} delay={110}>
+            <Text style={styles.cardTitle}>Distribution and World Locations</Text>
+            <Text style={styles.text}>
+              Coniferous forests are found mainly in North America, Europe, and Asia, especially in
+              Canada, Alaska (United States), Scandinavia (Norway, Sweden, Finland), and Russia.
+            </Text>
+            <Text style={styles.caption}>Map of global taiga/coniferous forest distribution</Text>
+            <AdaptiveImage
+              style={styles.map}
+              uri="https://upload.wikimedia.org/wikipedia/commons/thumb/6/64/Map_Taiga.png/1280px-Map_Taiga.png"
+              captionFallback="Map of global taiga and coniferous forest distribution."
+            />
+          </RevealOnScroll>
+
+          <RevealOnScroll scrollY={scrollY} style={[styles.card, { width: cardWidth }]} delay={160}>
+            <Text style={styles.cardTitle}>Terrestrial and Aquatic Comparison</Text>
 
           <View style={styles.compareBlock}>
             <Text style={styles.compareTitle}>Terrestrial Biome (Coniferous Forest)</Text>
@@ -84,9 +86,10 @@ export default function BiomeScreen() {
               increases flow, nutrients, and sediment transport.
             </Text>
           </View>
-        </RevealOnScroll>
-      </View>
-    </Animated.ScrollView>
+          </RevealOnScroll>
+        </View>
+      </Animated.ScrollView>
+    </ScreenEnterMotion>
   );
 }
 

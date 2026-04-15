@@ -3,6 +3,7 @@ import { Animated, StyleSheet, Text, useWindowDimensions, View } from 'react-nat
 
 import { AdaptiveImage } from '@/components/adaptive-image';
 import { RevealOnScroll } from '@/components/reveal-on-scroll';
+import { ScreenEnterMotion } from '@/components/screen-enter-motion';
 
 export default function ImpactScreen() {
   const { width } = useWindowDimensions();
@@ -11,73 +12,76 @@ export default function ImpactScreen() {
   const scrollY = useRef(new Animated.Value(0)).current;
 
   return (
-    <Animated.ScrollView
-      style={styles.page}
-      contentContainerStyle={styles.content}
-      onScroll={Animated.event([{ nativeEvent: { contentOffset: { y: scrollY } } }], {
-        useNativeDriver: true,
-      })}
-      scrollEventThrottle={16}>
-      <RevealOnScroll scrollY={scrollY}>
-        <Text style={styles.header}>Threats, Human Impact, and Visiting</Text>
-      </RevealOnScroll>
-
-      <View style={styles.grid}>
-        <RevealOnScroll scrollY={scrollY} style={[styles.card, { width: cardWidth }]} delay={60}>
-          <Text style={styles.cardTitle}>Threats to the Coniferous Forest</Text>
-          <Text style={styles.text}>
-            1. Deforestation and logging: large clear-cuts fragment habitat and reduce
-            biodiversity.
-          </Text>
-          <Text style={styles.text}>
-            2. Climate change: warming temperatures increase pest outbreaks and wildfire intensity.
-          </Text>
-          <Text style={styles.text}>
-            3. Mining, roads, and energy development: infrastructure breaks migration routes and
-            introduces pollution.
-          </Text>
-          <Text style={styles.text}>
-            4. Peatland drainage: releases stored carbon and damages wetland ecosystems.
-          </Text>
+    <ScreenEnterMotion>
+      <Animated.ScrollView
+        style={styles.page}
+        contentContainerStyle={styles.content}
+        onScroll={Animated.event([{ nativeEvent: { contentOffset: { y: scrollY } } }], {
+          useNativeDriver: true,
+        })}
+        scrollEventThrottle={16}>
+        <RevealOnScroll scrollY={scrollY}>
+          <Text style={styles.header}>Threats, Human Impact, and Visiting</Text>
         </RevealOnScroll>
 
-        <RevealOnScroll scrollY={scrollY} style={[styles.card, { width: cardWidth }]} delay={110}>
-          <Text style={styles.cardTitle}>Causes and Effects</Text>
-          <Text style={styles.text}>
-            Causes include demand for timber, fossil fuel extraction, road expansion, and
-            greenhouse gas emissions.
-          </Text>
-          <Text style={styles.text}>
-            Effects include habitat loss, lower animal populations, shifts in species ranges, and
-            faster release of carbon that can accelerate global warming.
-          </Text>
-          <Text style={styles.caption}>Wildfire in a forested landscape.</Text>
-          <AdaptiveImage
-            style={styles.image}
-            uri="https://upload.wikimedia.org/wikipedia/commons/thumb/4/48/Forest_fire_near_Spain.jpg/1280px-Forest_fire_near_Spain.jpg"
-            captionFallback="Wildfire in a forested landscape."
-          />
-        </RevealOnScroll>
+        <View style={styles.grid}>
+          <RevealOnScroll scrollY={scrollY} style={[styles.card, { width: cardWidth }]} delay={60}>
+            <Text style={styles.cardTitle}>Threats to the Coniferous Forest</Text>
+            <Text style={styles.text}>
+              1. Deforestation and logging: large clear-cuts fragment habitat and reduce
+              biodiversity.
+            </Text>
+            <Text style={styles.text}>
+              2. Climate change: warming temperatures increase pest outbreaks and wildfire
+              intensity.
+            </Text>
+            <Text style={styles.text}>
+              3. Mining, roads, and energy development: infrastructure breaks migration routes and
+              introduces pollution.
+            </Text>
+            <Text style={styles.text}>
+              4. Peatland drainage: releases stored carbon and damages wetland ecosystems.
+            </Text>
+          </RevealOnScroll>
 
-        <RevealOnScroll scrollY={scrollY} style={[styles.card, { width: cardWidth }]} delay={160}>
-          <Text style={styles.cardTitle}>Why Visit This Biome?</Text>
-          <Text style={styles.text}>
-            1. Scenic landscapes with evergreen forests, mountain lakes, and wildlife viewing.
-          </Text>
-          <Text style={styles.text}>
-            2. Seasonal experiences such as summer hiking, autumn colors, and winter snow
-            activities.
-          </Text>
-          <Text style={styles.text}>
-            3. Educational value for understanding ecology, climate systems, and conservation.
-          </Text>
-          <Text style={styles.text}>
-            4. Cultural significance for Indigenous communities and local economies tied to the
-            land.
-          </Text>
-        </RevealOnScroll>
-      </View>
-    </Animated.ScrollView>
+          <RevealOnScroll scrollY={scrollY} style={[styles.card, { width: cardWidth }]} delay={110}>
+            <Text style={styles.cardTitle}>Causes and Effects</Text>
+            <Text style={styles.text}>
+              Causes include demand for timber, fossil fuel extraction, road expansion, and
+              greenhouse gas emissions.
+            </Text>
+            <Text style={styles.text}>
+              Effects include habitat loss, lower animal populations, shifts in species ranges, and
+              faster release of carbon that can accelerate global warming.
+            </Text>
+            <Text style={styles.caption}>Wildfire in a forested landscape.</Text>
+            <AdaptiveImage
+              style={styles.image}
+              uri="https://upload.wikimedia.org/wikipedia/commons/thumb/4/48/Forest_fire_near_Spain.jpg/1280px-Forest_fire_near_Spain.jpg"
+              captionFallback="Wildfire in a forested landscape."
+            />
+          </RevealOnScroll>
+
+          <RevealOnScroll scrollY={scrollY} style={[styles.card, { width: cardWidth }]} delay={160}>
+            <Text style={styles.cardTitle}>Why Visit This Biome?</Text>
+            <Text style={styles.text}>
+              1. Scenic landscapes with evergreen forests, mountain lakes, and wildlife viewing.
+            </Text>
+            <Text style={styles.text}>
+              2. Seasonal experiences such as summer hiking, autumn colors, and winter snow
+              activities.
+            </Text>
+            <Text style={styles.text}>
+              3. Educational value for understanding ecology, climate systems, and conservation.
+            </Text>
+            <Text style={styles.text}>
+              4. Cultural significance for Indigenous communities and local economies tied to the
+              land.
+            </Text>
+          </RevealOnScroll>
+        </View>
+      </Animated.ScrollView>
+    </ScreenEnterMotion>
   );
 }
 
