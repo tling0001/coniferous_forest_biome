@@ -40,7 +40,7 @@ export default function PlantsScreen() {
       <Text style={styles.header}>Plants of the Coniferous Forest</Text>
 
       <View style={styles.card}>
-        <Text style={styles.cardTitle}>Required Plant Images</Text>
+        <Text style={styles.cardTitle}>Plant Gallery</Text>
         <Image
           style={styles.image}
           contentFit="cover"

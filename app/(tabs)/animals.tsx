@@ -40,7 +40,7 @@ export default function AnimalsScreen() {
       <Text style={styles.header}>Animals of the Coniferous Forest</Text>
 
       <View style={styles.card}>
-        <Text style={styles.cardTitle}>Required Animal Images</Text>
+        <Text style={styles.cardTitle}>Wildlife Gallery</Text>
         <Image
           style={styles.image}
           contentFit="cover"

@@ -5,23 +5,25 @@ export default function HomeScreen() {
     <ScrollView style={styles.page} contentContainerStyle={styles.content}>
       <View style={styles.hero}>
         <Text style={styles.title}>Coniferous Forest Biome</Text>
-        <Text style={styles.subtitle}>A Multi-Screen Biome Project</Text>
+        <Text style={styles.subtitle}>Taiga Ecosystems Across the Northern Hemisphere</Text>
         <Text style={styles.intro}>
           The coniferous forest, also called the taiga or boreal forest, is one of the largest
-          terrestrial biomes on Earth. This project explores its climate and distribution, key plant
+          terrestrial biomes on Earth. This website explores its climate and distribution, key plant
           and animal adaptations, major human impacts, and why this biome is worth visiting and
           protecting.
         </Text>
       </View>
 
       <View style={styles.card}>
-        <Text style={styles.cardTitle}>How To Use This Website</Text>
-        <Text style={styles.bullet}>- Open tabs along the bottom to switch between screens.</Text>
-        <Text style={styles.bullet}>- Biome: characteristics, locations, and terrestrial vs aquatic comparison.</Text>
-        <Text style={styles.bullet}>- Plants: 5 coniferous forest plants and their adaptations.</Text>
-        <Text style={styles.bullet}>- Animals: 5 coniferous forest animals and their adaptations.</Text>
-        <Text style={styles.bullet}>- Impact: threats, causes/effects, and reasons to visit.</Text>
-        <Text style={styles.bullet}>- Sources: references and image credits.</Text>
+        <Text style={styles.cardTitle}>Overview</Text>
+        <Text style={styles.bullet}>
+          Discover where coniferous forests are found, what conditions shape them, and how species
+          survive in long winters with short growing seasons.
+        </Text>
+        <Text style={styles.bullet}>
+          Explore dedicated pages for biome characteristics, plant and animal adaptations, human
+          impact, conservation concerns, and source material.
+        </Text>
       </View>
     </ScrollView>
   );
